@@ -1,0 +1,16 @@
+{
+  "provider": "Selectel",
+  "zone": "ru-7b",
+  "gpu": "NVIDIA H100 PCIe 80 GB",
+  "gpu_nodes_eligible": 2,
+  "physical_gpus_per_node": 1,
+  "kubernetes": "1.36.6",
+  "nvidia_driver": "620.70.10",
+  "gpu_operator": "26.7.3",
+  "nvidia_dra_driver": "0.5.1",
+  "kai_commit": "44d1d0a966465c69b1fd0d24b40b9a1ebb73699e",
+  "kai_feature_gates": ["DRAPartitionableDevices=true"],
+  "kai_placement_strategy": {"cpu": "binpack", "gpu": "binpack"},
+  "kai_actions": ["allocate", "consolidation", "reclaim", "preempt", "stalegangeviction"],
+  "production_placement_in_test": {"A": "Qwen3-4B-Instruct-2507 (vLLM 0.23.0), pre-existing 3g.40gb"}
+}

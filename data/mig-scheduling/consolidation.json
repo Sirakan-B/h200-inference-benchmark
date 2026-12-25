@@ -1,0 +1,28 @@
+{
+  "initial": {
+    "A": [{"profile": "3g.40gb", "workload": "Qwen", "slots": [0, 1, 2, 3]}],
+    "B": [{"profile": "1g.10gb", "workload": "probe", "slots": [0]}]
+  },
+  "default_scheduler": {
+    "request": "full",
+    "priority_class": "inference",
+    "result": "Pending",
+    "event": "0/4 nodes are available: 2 cannot allocate all claims, 2 node(s) didn't match Pod's node affinity/selector. still not schedulable, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+  },
+  "kai_scheduler": {
+    "request": "full",
+    "priority_class": "train",
+    "preemptibility": "preemptible",
+    "action": "consolidation",
+    "eviction_event": "Pod was preempted and rescheduled due to bin packing (resource consolidation) procedure",
+    "replacement": {"profile": "1g.10gb", "node": "A", "cuda_sm": 14, "new_pod": true},
+    "full": {"node": "B", "cuda_sm": 114}
+  },
+  "events": [
+    {"time_utc": "2026-12-25T20:22:11Z", "object": "default full request", "reason": "FailedScheduling"},
+    {"time_utc": "2026-12-25T20:22:12Z", "object": "movable probe", "reason": "Evict"},
+    {"time_utc": "2026-12-25T20:22:12Z", "object": "KAI full request", "reason": "Pipelined"},
+    {"time_utc": "2026-12-25T20:22:13Z", "object": "replacement on A", "reason": "Scheduled"},
+    {"time_utc": "2026-12-25T20:22:13Z", "object": "KAI full request on B", "reason": "Scheduled"}
+  ]
+}
